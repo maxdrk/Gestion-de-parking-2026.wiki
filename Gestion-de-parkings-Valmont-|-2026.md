@@ -158,15 +158,15 @@ L'application de gestion du parking Valmont est hébergée sur un serveur local,
 
 | ID | Fonctionnalité | Acteur(s) | Priorité | Responsable de l'exigence |
 | --- | --- | --- | --- | --- |
-| F-01 | Entrer dans le parking | Client horaire, abonné | Indispensable | (Maxime Derick) |
-| F-02 | Sortir du parking | Client horaire, abonné | Indispensable | (Maxime Derick) |
-| F-03 | Payer à la caisse automatique | Client horaire | Indispensable | (Vladyslav Volodichev) |
-| F-04 | Gérer un ticket perdu | Agent | Souhaitable | (Vladyslav Volodichev) |
-| F-05 | Encaisser au guichet | Agent | Indispensable | (Liam Bruyere) |
-| F-06 | Gérer les abonnés | Agent | Indispensable | (Liam Bruyere) |
-| F-07 | Superviser le parking | Agent, directeur | Indispensable | (Gregory Kabasele) |
-| F-08 | Clôturer la caisse | Agent | Indispensable | (Gregory Kabasele) |
-| F-09 | Tracer les incidents | Agent, directeur | Indispensable | (Gregory Kabasele) |
+| F-01 | Entrer dans le parking | Client horaire, abonné | Indispensable | Maxime Derick |
+| F-02 | Sortir du parking | Client horaire, abonné | Indispensable | Maxime Derick |
+| F-03 | Payer à la caisse automatique | Client horaire | Indispensable | Vladyslav Volodichev |
+| F-04 | Gérer un ticket perdu | Agent | Souhaitable | Vladyslav Volodichev |
+| F-05 | Encaisser au guichet | Agent | Indispensable | Liam Bruyere |
+| F-06 | Gérer les abonnés | Agent | Indispensable | Liam Bruyere |
+| F-07 | Superviser le parking | Agent, directeur | Indispensable | Gregory Kabasele |
+| F-08 | Clôturer la caisse | Agent | Indispensable | Gregory Kabasele |
+| F-09 | Tracer les incidents | Agent, directeur | Indispensable | Gregory Kabasele |
 
 ### Minimum Viable Product
 
