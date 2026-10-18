@@ -257,8 +257,8 @@ Le client insère son ticket dans la caisse automatique, qui affiche le montant 
 
 - **EF-03.1** La caisse affiche le montant calculé selon le tarif (RM-05), à partir de l'heure d'entrée du ticket.
 - **EF-03.2** Un stationnement de 30 minutes ou moins est gratuit (RM-05).
-- **EF-03.3** Entre 7h00 et 19h00, chaque quart d'heure entamé au-delà des 30 minutes gratuites coûte 0,30 € (RM-05).
-- **EF-03.4** Entre 19h00 et 7h00, le forfait de nuit de 3 € s'applique (RM-05, voir Q-01 et Q-02).
+- **EF-03.3** Entre 7h00 et 19h00, chaque quart d'heure entamé au-delà des 30 minutes gratuites coûte 0,30 € (RM-05). ( Maxime Derick)
+- **EF-03.4** Entre 19h00 et 7h00, le forfait de nuit de 3 € s'applique (RM-05, voir Q-01 et Q-02). (Maxime Derick)
 - **EF-03.5** Le montant ne dépasse pas 12 € par période de 24 heures depuis l'entrée (RM-05, voir Q-03).
 - **EF-03.6** Le client peut payer en espèces, par carte ou sans contact (paiement simulé).
 - **EF-03.7** Après le paiement, le ticket passe au statut « payé », et le paiement (D-03) est enregistré avec son heure.
