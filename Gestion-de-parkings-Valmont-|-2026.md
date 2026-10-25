@@ -1,7 +1,7 @@
 # Cahier des charges - Gestion de parkings Valmont
 
 
-> *Cette partie reprend le template de référence du cours. L'IA Claude Opus 5.5, en effort « Moyen », a été utilisée pour clarifier la formulation, vérifier certaines pistes de rédaction avancée par l'auteur et relire la cohérence du document. Le contenu a été vérifié et validé par l'auteur.*
+>  L’intelligence artificielle **Claude Opus 5.5**, utilisée avec un niveau d’effort « Moyen », a été mobilisée pour les parties 3 à 6 afin de clarifier certaines formulations, d’examiner des pistes de rédaction avancées par l’auteur et de vérifier la cohérence globale du document. **ChatGPT 6**, également utilisé avec un niveau d’effort « Moyen », a été employé pour les parties 1 à 3 dans un objectif similaire. L’ensemble du contenu généré ou reformulé à l’aide de ces outils a été relu, vérifié et validé par l’auteur, qui en assume la responsabilité finale.
 
 
 **Version :** V1
