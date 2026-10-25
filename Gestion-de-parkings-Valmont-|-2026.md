@@ -1,5 +1,9 @@
 # Cahier des charges - Gestion de parkings Valmont
 
+
+> *Cette partie reprend le template de référence du cours. L'IA Claude Opus 5.5, en effort « Moyen », a été utilisée pour clarifier la formulation, vérifier certaines pistes de rédaction avancée par l'auteur et relire la cohérence du document. Le contenu a été vérifié et validé par l'auteur.*
+
+
 **Version :** V1
 **Date :** 18/10/2026
 
@@ -149,8 +153,6 @@ L'application de gestion du parking Valmont est hébergée sur un serveur local,
 | D-06 | Clôture de caisse | Date, agent, total théorique par mode de paiement, montant compté, écart | Agent | [1 par jour ouvrable ?] | [Durée légale comptable à vérifier] | Créer, valider : agent (F-08) ; Consulter : agent, superviseur (F-07, F-08) ; non modifiable une fois validée |
 
 # 3. Exigences
-
-> *Cette partie reprend le template de référence du cours. L'IA Claude Opus 5.5, en effort « Moyen », a été utilisée pour clarifier la formulation, vérifier certaines pistes de rédaction avancée par l'auteur et relire la cohérence du document. Le contenu a été vérifié et validé par l'auteur.*
 
 ## 3.1. Exigences fonctionnelles
 
