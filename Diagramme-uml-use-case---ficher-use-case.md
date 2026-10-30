@@ -17,7 +17,7 @@
 | Objectif | Permettre au client d'accéder au parking et de générer un ticket de stationnement. |
 | Déclencheur | Le client se présente devant la borne d'entrée du parking. |
 | Préconditions | - Le client se présente avec son véhicule devant la borne.<br>- Au moins une place de stationnement est disponible. |
-| Postconditions (succès) | - Un ticket unique est généré.<br>- Le ticket est enregistré dans la base de données avec son heure d'entrée.<br>- La barrière d'entrée s'ouvre. |
+| Postconditions (succès) | - Un ticket unique est généré.<br>- Le ticket est enregistré dans la base de données avec son heure d'entrée.<br> - La plaque est enregistré dans la base de données<br>- La barrière d'entrée s'ouvre. |
 | Postconditions (échec) | - Aucun ticket n'est généré.<br>- La barrière reste fermée.<br>- L'incident est signalé afin de permettre une intervention. |
 | Cas liés | F-06 Gérer les abonnés ; F-07 Superviser le parking ; F-09 Tracer les incidents. |
 
@@ -27,7 +27,7 @@
 |---|---|
 | 1 | Le client appuie sur le bouton de génération d'un ticket. |
 | 2 | Le système vérifie la disponibilité des places. |
-| 3 | Le système génère un ticket avec un identifiant unique et enregistre l'heure d'entrée. |
+| 3 | Le système génère un ticket avec un identifiant unique et enregistre l'heure d'entrée. La plaque est également enregistré dans la base de données en cas de perte de ticket. |
 | 4 | Le système commande l'ouverture de la barrière. |
 | 5 | Le client récupère son ticket et entre dans le parking. |
 
