@@ -1,2 +1,4 @@
 # Diagramme
-<img width="1072" height="888" alt="diagramme_de_classe" src="https://github.com/user-attachments/assets/04ad8c62-fd00-49e7-bbe2-49e704dcb99b" />
+
+
+<img width="1072" height="1008" alt="diagramme_de_classe2" src="https://github.com/user-attachments/assets/4c2702fe-d9c5-481c-9cad-587525b5e29e" />
