@@ -68,6 +68,14 @@
 | 2 | Le client contacte l'agent d'accueil ou utilise l'interphone. | L'incident est signalé pour permettre une intervention. |
 | 3 | L'agent intervient si nécessaire. | L'accès est autorisé uniquement après résolution du problème et vérification des conditions d'accès. |
 
+
+### Justification fiche case F-01
+
+L'entrée du parking constitue un point essentiel du fonctionnement du système. Elle représente le premier contact entre l'utilisateur et le parking et permet d'initier une session de stationnement.
+
+Ce cas d'utilisation est indispensable puisqu'il permet de gérer l'accès des clients occasionnels et des abonnés, de vérifier leurs droits d'accès et d'enregistrer chaque entrée. Sans ce processus, le système ne pourrait pas assurer le suivi des véhicules, la gestion des stationnements ni la facturation des clients.
+
+
 ---
 ### Fiche Use Case F-02 : Sortie du parking (Maxime Derick)
 
