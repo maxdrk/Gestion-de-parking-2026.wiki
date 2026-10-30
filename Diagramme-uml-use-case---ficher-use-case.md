@@ -77,7 +77,7 @@ Ce cas d'utilisation est indispensable puisqu'il permet de gérer l'accès des c
 
 
 ---
-### Fiche Use Case F-02 : Sortie du parking (Maxime Derick)
+### Fiche Use Case F-02 : Sortie du parking (Liam Bruyere)
 
 #### 1. Informations générales
 
@@ -85,7 +85,7 @@ Ce cas d'utilisation est indispensable puisqu'il permet de gérer l'accès des c
 |---|---|
 | Identifiant | F-02 |
 | Nom | Sortie du parking |
-| Auteur | Maxime Derick |
+| Auteur | Liam Bruyere|
 | Acteur principal | Client |
 | Acteurs secondaires | Agent d'accueil |
 | Objectif | Permettre au client de régler son stationnement et de quitter le parking. |
