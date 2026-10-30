@@ -295,3 +295,73 @@ RM-08 ; crée, consulte et modifie D-04. Données personnelles soumises au RGPD 
 #### Questions ouvertes
 
 Q-10 (heures de la formule « jour », prix, nombre d'abonnés), Q-13 (durée de conservation).
+
+---
+
+### Fiche Use Case F-07 : Superviser le parking (Gregory Kabasele)
+
+| Rubrique                | Contenu                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Identifiant             | F-07                                                                                                                                       |
+| Nom                     | Superviser le parking                                                                                                                      |
+| Auteur                  | Gregory Kabasele                                                                                                                           |
+| Acteur principal        | Agent d'accueil, directeur                                                                                                                 |
+| Objectif                | Suivre depuis le guichet l'activité du parking : occupation, passages, paiements, véhicules présents et incidents.                         |
+| Déclencheur             | L'agent ou le directeur ouvre l'écran de supervision.                                                                                      |
+| Préconditions           | - L'utilisateur est sur place, au guichet.<br>- L'utilisateur est connecté au système.                                                     |
+| Postconditions (succès) | - Les informations demandées sont affichées.<br>- En cas de correction, le nombre de places occupées est mis à jour avec sa justification. |
+| Postconditions (échec)  | - Aucune donnée n'est modifiée.                                                                                                            |
+| Cas liés                | F-01 Entrer dans le parking ; F-02 Sortir du parking ; F-08 Clôturer la caisse ; F-09 Tracer les incidents.                                |
+
+#### Scénario nominal
+
+|Étape|Action|
+|---|---|
+|1|L'utilisateur ouvre la supervision.|
+|2|Le système affiche le nombre de places occupées et libres, séparément pour les places publiques et les places abonnés.|
+|3|Le système affiche la liste des véhicules présents dans le parking.|
+|4|Le système affiche les incidents non résolus.|
+|5|L'utilisateur choisit une journée.|
+|6|Le système affiche les passages de cette journée avec l'heure, le sens, la plaque, et le ticket ou le badge.|
+|7|Le système affiche les paiements de cette journée avec le montant, le mode et le lieu d'encaissement.|
+
+#### Scénarios alternatifs
+
+##### A1 : Correction du nombre de places occupées
+
+|Étape|Action de l'acteur|Réaction du système|
+|---|---|---|
+|1|L'agent constate un écart entre le compteur et la réalité.|/|
+|2|L'agent saisit le nombre corrigé et une justification.|Le système vérifie qu'une justification est présente.|
+|3|/|Le système enregistre la correction et met à jour l'affichage.|
+
+##### A2 : Correction sans justification
+
+|Étape|Action de l'acteur|Réaction du système|
+|---|---|---|
+|1|L'agent valide une correction sans justification.|Le système refuse la correction.|
+|2|L'agent saisit une justification.|Le système reprend à l'étape 3 de A1.|
+
+##### A3 : Sortie d'un véhicule
+
+|Étape|Action de l'acteur|Réaction du système|
+|---|---|---|
+|1|Un véhicule présent sort du parking.|Le système retire le véhicule de la liste des véhicules présents.|
+
+##### A4 : Résolution d'un incident
+
+|Étape|Action de l'acteur|Réaction du système|
+|---|---|---|
+|1|L'agent marque un incident comme résolu (F-09).|Le système retire l'incident de la liste des incidents non résolus.|
+|2|/|L'incident reste visible dans l'historique.|
+
+##### A5 : Aucune activité pour la journée choisie
+
+|Étape|Action de l'acteur|Réaction du système|
+|---|---|---|
+|1|L'utilisateur choisit une journée sans passage ni paiement.|Le système affiche une liste vide.|
+
+#### Justification de la fiche case F-07
+
+La supervision est la fonctionnalité qui rassemble toutes les autres. Elle affiche les entrées et les sorties, les paiements à la caisse automatique et la clôture de caisse et la gestion des incidents. La détailler oblige donc à vérifier que les données des autres fonctionnalités sont cohérentes et suffisantes. C'est aussi l'outil principal du directeur et de l'agent pour suivre le parking au quotidien, ce qui signifie donc qu'elle est indispensable.
+
