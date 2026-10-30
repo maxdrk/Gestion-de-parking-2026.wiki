@@ -133,7 +133,6 @@ L'application de gestion du parking Valmont est hébergée sur un serveur local,
 
 ## 2.4. Règles métier
 
-## Règles métier (RM)
 
 | Référence | Règle métier |
 |---|---|
