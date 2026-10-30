@@ -1,10 +1,22 @@
-# Conception d'une solution dédié au parking de Valmont 
+# Gestion des entrées et sorties au parking de Valmont 
 
-## Diagrammes
+Ce wiki reprend toute la documentation de notre projet réalisé dans le cours du cours de développement informatique II.
+L'application gère **un seul parking** : à l'entrée, un ticket est généré ; à la sortie, il est clôturé et le montant à payer est calculé.
 
-- Diagramme use case + fiches use case : https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Diagramme-uml-use-case---ficher-use-case
-- Diagramme de classe : https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Diagramme-de-classe
+## Sommaire
 
-## Cahier de charge 
+### Présentation
+* [Gestion de parking Valmont | 2026](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Gestion-de-parkings-Valmont-%7C-2026)
+### Analyse
+* [Diagramme Use Case et fiches](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Diagramme-uml-use-case---ficher-use-case)
+### Modélisation
+* [Diagramme de classe](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Diagramme-de-classe)
 
--> https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Gestion-de-parkings-Valmont-%7C-2026
+## Technologies utilisées
+
+| Outil | Rôle |
+|---|---|
+| Python | Langage utilisé |
+| SQLite | Stockage des tickets  |
+| Pandas | Affichage des données |
+| JSON | Conversion des données |
