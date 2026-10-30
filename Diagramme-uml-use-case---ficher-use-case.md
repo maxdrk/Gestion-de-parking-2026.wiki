@@ -6,7 +6,8 @@
 
 ## Fiches use case
 
-### Fiche Use Case F-01 : Entrée du parking ( Maxime Derick )
+### Fiche Use Case F-01 : Entrée du parking (Maxime Derick)
+
 | Rubrique | Contenu |
 |---|---|
 | Identifiant | F-01 |
@@ -20,7 +21,7 @@
 | Postconditions (échec) | - Aucun ticket n'est généré.<br>- La barrière reste fermée.<br>- L'incident est signalé afin de permettre une intervention. |
 | Cas liés | F-06 Gérer les abonnés ; F-07 Superviser le parking ; F-09 Tracer les incidents. |
 
-## Scénario nominal
+#### Scénario nominal
 
 | Étape | Action |
 |---|---|
@@ -30,9 +31,9 @@
 | 4 | Le système commande l'ouverture de la barrière. |
 | 5 | Le client récupère son ticket et entre dans le parking. |
 
-## Scénarios alternatifs
+#### Scénarios alternatifs
 
-### A1 : Gestion des abonnés
+##### A1 : Gestion des abonnés
 
 | Étape | Action de l'acteur | Réaction du système |
 |---|---|---|
@@ -43,7 +44,7 @@
 | 5 | / | Si les conditions d'accès sont respectées, l'entrée est enregistrée et la barrière s'ouvre. |
 | 6 | / | Si l'abonné jour se présente en dehors de sa plage horaire, le système applique les conditions de tarification normale. |
 
-### A2 : Badge expiré ou invalide
+##### A2 : Badge expiré ou invalide
 
 | Étape | Action de l'acteur | Réaction du système |
 |---|---|---|
@@ -51,7 +52,7 @@
 | 2 | / | Le système refuse l'accès par abonnement et informe le client. |
 | 3 | Le client appuie sur le bouton de génération d'un ticket. | Le système reprend le scénario nominal d'un client classique. |
 
-### A3 :  Parking complet
+##### A3 : Parking complet
 
 | Étape | Action de l'acteur | Réaction du système |
 |---|---|---|
@@ -59,13 +60,15 @@
 | 2 | / | Le système informe le client que le parking est complet. |
 | 3 | / | La barrière reste fermée. |
 
-### A4 : Problème technique
+##### A4 : Problème technique
 
 | Étape | Action de l'acteur | Réaction du système |
 |---|---|---|
 | 1 | Le client tente d'obtenir un ticket ou de présenter son badge. | Le système détecte une anomalie empêchant le traitement de la demande. |
 | 2 | Le client contacte l'agent d'accueil ou utilise l'interphone. | L'incident est signalé pour permettre une intervention. |
 | 3 | L'agent intervient si nécessaire. | L'accès est autorisé uniquement après résolution du problème et vérification des conditions d'accès. |
+
+---
 
 ### Fiche Use Case F-05 : Encaisser au guichet (auteur : Liam Bruyère)
 
@@ -83,7 +86,8 @@
 | **Postconditions (échec)**  | Aucun paiement n'est enregistré et le statut du ticket ne change pas.                                                                                                                           |
 | **Cas liés**                | Inclus par F-04 _Gérer un ticket perdu_ (l'agent encaisse le montant dû). Utilise le même calcul tarifaire que F-03 _Payer à la caisse automatique_.                                            |
 
-## scénario nominal 
+#### Scénario nominal
+
 1. le client remet son ticket à l'agent 
 2. l'agent saisit le numéro du ticket dans le système 
 3. le système affiche l'heure d'entrée et calcule le montant selon le tarif (RM-05), avec le même calcule qu'à la caisse automatique 
@@ -92,27 +96,40 @@
 6. l'agent sélectionne le mode de paiement  et valide l'encaissement 
 7. le système enregistre le paiement avec le lieu "guichet" et l'heure du paiement puis passe le ticket au statut "payé"
 8. le système confirme l'encaissement ; l'agent rend le ticket au client 
+
 **exemple** : le ticket  entré à 10H00, encaissé a 10H40. le système affiche 0,30 € (30 minutes gratuites, puis 1 quart d'heure entamé). Après validation, le ticket apparaît "payé" dans la supervision 
-## scénario alternative 
-### 3a. stationnement  de 30 minutes ou moins 
+
+#### Scénarios alternatifs
+
+##### 3a. Stationnement de 30 minutes ou moins
+
 - 3a.1 le système affiche 0,00 €.
 - 3a.2 l'agent valide sans encaissement : le ticket passe au statut "payé". retour a l'étape 8 
-### 3b. ticket déjà payé mais délai de sortie de 15 minutes dépassé
+
+##### 3b. Ticket déjà payé mais délai de sortie de 15 minutes dépassé
+
 - 3b.1 Le système calcule le complément depuis l'heure du premier paiement (RM-06, EF-03.8).
 - 3b.2 Le scénario reprend à l'étape 4 avec le montant du complément.
-### 5a. le client ne peut pas ou ne veut pas payer 
+
+##### 5a. Le client ne peut pas ou ne veut pas payer
+
 - 5a.1 l'agent annule l'opération
 - 5a.2 Aucun paiement n'est enregistré; le ticket reste "en cours" fin du cas (échec) 
-### 6a. Caisse automatique en panne; mode dégradé (EF-05.2, EF-05.3) 
+
+##### 6a. Caisse automatique en panne ; mode dégradé (EF-05.2, EF-05.3)
+
 - 6a.1pendannt la pane, l'agent encaisse et note chaque paiement à la main avec l'heure réelle. 
 - 6a.2 après la reprise, l'agent ouvre l'encodage a posteriori et saisit le numéro du ticket, le montant, le mode et l'heure réelle du paiement. 
 - 6a.3 le système enregistre le paiement à l'heure indiqué et le marque "encodé a posteriori"
-### 8a Erreur d'encaissement découverte après validation (EF-05.4, EF-05.5) 
+
+##### 8a. Erreur d'encaissement découverte après validation (EF-05.4, EF-05.5)
+
 - 8a.1 l'agent  sélectionne le paiement et demande son annulation. 
 - 8a.2 le système exige une justification
 - 8a.3 l'agent saisit la justification et confirme 
 - 8a.4 le système marque  le paiement "annulé" ; il reste visible dans la liste des paiement avec sa justification. le ticket repasse au statut "en cours"
-## Exceptions
+
+#### Exceptions
 
 **2a. Numéro de ticket inconnu ou illisible**
 
@@ -127,19 +144,20 @@
 
 - 8b.1 Le système refuse l'annulation tant qu'aucune justification n'est saisie.
 
-## Règles métier et données
+#### Règles métier et données
 
 - **Règles métier** : RM-03 (présence de l'agent), RM-05 (tarif : 30 min gratuites, 0,30 € par quart d'heure entamé de 7h à 19h, forfait de nuit de 3 €, maximum 12 € par 24 h), RM-06 (15 minutes pour sortir après paiement).
 - **Données** : consulte D-01 _Ticket_ ; crée et annule des D-03 _Paiement_ ; met à jour le statut de D-01.
 - **Exigences couvertes** : EF-05.1 à EF-05.5.
 
-## Questions ouvertes
+#### Questions ouvertes
 
 - **Q-04** : le complément après dépassement des 15 minutes compte-t-il dans le maximum de 12 € ?
 - **Q-07** : pendant une panne de caisse, comment sortent les clients qui ont payé à la main avant l'encodage a posteriori ?
+
 ---
 
-# Fiche Use Case F-06 : Gérer les abonnés (auteur : Liam Bruyère)
+### Fiche Use Case F-06 : Gérer les abonnés (auteur : Liam Bruyère)
 
 | Rubrique                    | Contenu                                                                                                                                                          |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -152,7 +170,7 @@
 | **Postconditions (succès)** | La fiche abonné (D-04) est créée ou mise à jour ; le badge est actif ou désactivé selon l'action. Le changement est pris en compte immédiatement par les bornes. |
 | **Postconditions (échec)**  | La fiche abonné n'est pas modifiée.                                                                                                                              |
 
-## Scénario nominal : inscrire un abonné
+#### Scénario nominal : inscrire un abonné
 
 1. Le client demande un abonnement.
 2. L'agent ouvre le formulaire d'inscription.
@@ -164,7 +182,7 @@
 
 **Exemple** : un abonné « permanent » est inscrit ; son badge lui permet d'entrer immédiatement (EF-01.3).
 
-## Scénarios alternatifs
+#### Scénarios alternatifs
 
 **2a. Renouveler un abonnement**
 
@@ -190,8 +208,14 @@
 
 - Le système affiche chaque abonné avec sa formule et sa date de fin.
 
-## Exceptions
+#### Exceptions
 
 **3a. Champ obligatoire manquant** : le système refuse l'enregistrement et indique le champ à compléter. **5a. Numéro de badge déjà attribué** : le système refuse ; l'agent choisit un autre badge (numéro de badge unique, D-04). **4a. Identité ou paiement non vérifiés** : l'agent annule l'opération.
 
-**Règles et données** : RM-08 ; crée, consulte et modifie D-04. Données personnelles soumises au RGPD (ENF-06). Exigences EF-06.1 à EF-06.6. **Questions ouvertes** : Q-10 (heures de la formule « jour », prix, nombre d'abonnés), Q-13 (durée de conservation).
+#### Règles et données
+
+RM-08 ; crée, consulte et modifie D-04. Données personnelles soumises au RGPD (ENF-06). Exigences EF-06.1 à EF-06.6.
+
+#### Questions ouvertes
+
+Q-10 (heures de la formule « jour », prix, nombre d'abonnés), Q-13 (durée de conservation).
