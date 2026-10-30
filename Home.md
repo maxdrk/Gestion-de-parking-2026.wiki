@@ -6,7 +6,7 @@ L'application gère **un seul parking** : à l'entrée, un ticket est généré 
 ## Sommaire
 
 ### Présentation
-* [Gestion de parking Valmont | 2026](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Gestion-de-parkings-Valmont-%7C-2026)
+* [Cahier des charges](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Gestion-de-parkings-Valmont-%7C-2026)
 ### Analyse
 * [Diagramme Use Case et fiches](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Diagramme-uml-use-case---ficher-use-case)
 ### Modélisation
