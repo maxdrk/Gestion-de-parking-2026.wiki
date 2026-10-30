@@ -133,14 +133,26 @@ L'application de gestion du parking Valmont est hébergée sur un serveur local,
 
 ## 2.4. Règles métier
 
-- **RM-01** : Le parking est ouvert 24h/24, 7j/7.
-- **RM-02** : Le parking compte 220 places.
-- **RM-03** : Un agent d'accueil est présent du lundi au vendredi, de 7h00 à 19h00, hors jours fériés.
-- **RM-04** : En dehors des heures de présence de l'agent (soirs, week-ends, jours fériés), le parking fonctionne de manière entièrement automatisée.
-- **RM-05** : Tarification horaire : [grille tarifaire à obtenir auprès du client].
-- **RM-06** : Un ticket perdu est facturé [forfait de X € / tarif depuis l'heure d'entrée lue par la plaque ? À confirmer].
-- **RM-07** : Après paiement, le client dispose de [X minutes] pour sortir.
-- **RM-08** : Un abonné ne peut entrer que si son abonnement est valide et son badge actif.
+## Règles métier (RM)
+
+| Référence | Règle métier |
+|---|---|
+| **RM-01** | Le parking est accessible 24 h/24 et 7 j/7. |
+| **RM-02** | Le parking dispose d'une capacité totale de 220 places. |
+| **RM-03** | Un agent d'accueil est présent du lundi au vendredi, de 7 h à 19 h, hors jours fériés. |
+| **RM-04** | En dehors des heures de présence de l'agent d'accueil (soirées, week-ends et jours fériés), le parking fonctionne de manière entièrement automatisée. |
+| **RM-05** | Les trente premières minutes de stationnement sont gratuites. |
+| **RM-06** | De 7 h à 19 h, chaque quart d'heure entamé est facturé 0,30 €. |
+| **RM-07** | De 19 h à 7 h, un forfait de nuit de 3 € est appliqué. |
+| **RM-08** | Le montant total facturé est plafonné à 12 € par période de 24 heures, calculée à partir de l'heure d'entrée du véhicule. |
+| **RM-09** | En cas de perte de ticket, un forfait de 25 € est appliqué, sauf si l'agent retrouve l'heure d'entrée du véhicule grâce à la plaque d'immatriculation enregistrée par la caméra d'entrée. Dans ce cas, le tarif normal est appliqué. |
+| **RM-10** | Après le paiement, le client dispose de 15 minutes pour quitter le parking. |
+| **RM-11** | Au-delà du délai de sortie de 15 minutes, la borne refuse l'ouverture de la barrière. Le client doit alors régler un supplément calculé à partir de l'heure du paiement, sans bénéficier des 30 minutes gratuites. |
+| **RM-12** | Un abonné ne peut accéder au parking que si son abonnement est valide et que son badge est actif. |
+| **RM-13** | L'abonnement « jour » coûte 60 € par mois et autorise l'accès du lundi au vendredi, de 7 h à 19 h. |
+| **RM-14** | L'abonnement « permanent » coûte 100 € par mois et autorise l'accès 24 h/24, 7 j/7, sans limite de durée de stationnement. |
+| **RM-15** | Pour un abonnement « jour », toute période de stationnement située en dehors des plages horaires autorisées est facturée au tarif normal applicable. |
+| **RM-16** | Un badge expiré ou invalide est refusé. Le client doit alors utiliser un ticket classique pour accéder au parking. |
 
 ## 2.5. Données
 
