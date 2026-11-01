@@ -69,7 +69,7 @@
 | 3 | L'agent intervient si nécessaire. | L'accès est autorisé uniquement après résolution du problème et vérification des conditions d'accès. |
 
 
-### Justification fiche case F-01
+### Justification fiche use case F-01
 
 L'entrée du parking constitue un point essentiel du fonctionnement du système. Elle représente le premier contact entre l'utilisateur et le parking et permet d'initier une session de stationnement.
 
@@ -144,6 +144,12 @@ Ce cas d'utilisation est indispensable puisqu'il permet de gérer l'accès des c
 | RM-10 | Le client dispose de 15 minutes après le paiement pour quitter le parking. |
 | RM-11 | Au-delà du délai de sortie, un supplément est calculé depuis l'heure du paiement précédent, sans les 30 minutes gratuites. |
 
+### Justification fiche use case F-02 
+
+la sortie du parking est l'étape qui clôture le passage d'un usager dans le parking. C'est à ce moment que le que le système vérifie que le client horaire a bien payé son stationnement, ou que l'abonné dispose d'un badge valide, avant d'ouvrir la barrière.
+Ce cas d'utilisation est donc essentiel pour garantir que chaque stationnement est payé et que le même ticket ne peut pas servir deux fois. il permet aussi d'enregistrer chaque sortie et de libérer de la place.
+ Sans se processus, le système ne pourra ni encaisser correctement les clients ni connaître le nombre réel de places disponibles 
+
 ---
 
 ### Fiche Use Case F-07 : Superviser le parking (Gregory Kabasele)
@@ -209,7 +215,7 @@ Ce cas d'utilisation est indispensable puisqu'il permet de gérer l'accès des c
 |---|---|---|
 |1|L'utilisateur choisit une journée sans passage ni paiement.|Le système affiche une liste vide.|
 
-#### Justification de la fiche case F-07
+#### Justification de la fiche use case F-07
 
 La supervision est la fonctionnalité qui rassemble toutes les autres. Elle affiche les entrées et les sorties, les paiements à la caisse automatique et la clôture de caisse et la gestion des incidents. La détailler oblige donc à vérifier que les données des autres fonctionnalités sont cohérentes et suffisantes. C'est aussi l'outil principal du directeur et de l'agent pour suivre le parking au quotidien, ce qui signifie donc qu'elle est indispensable.
 
