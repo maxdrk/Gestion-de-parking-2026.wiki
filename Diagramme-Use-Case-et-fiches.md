@@ -147,7 +147,9 @@ Ce cas d'utilisation est indispensable puisqu'il permet de gérer l'accès des c
 ### Justification fiche use case F-02 
 
 la sortie du parking est l'étape qui clôture le passage d'un usager dans le parking. C'est à ce moment que le que le système vérifie que le client horaire a bien payé son stationnement, ou que l'abonné dispose d'un badge valide, avant d'ouvrir la barrière.
+
 Ce cas d'utilisation est donc essentiel pour garantir que chaque stationnement est payé et que le même ticket ne peut pas servir deux fois. il permet aussi d'enregistrer chaque sortie et de libérer de la place.
+
  Sans se processus, le système ne pourra ni encaisser correctement les clients ni connaître le nombre réel de places disponibles 
 
 ---
