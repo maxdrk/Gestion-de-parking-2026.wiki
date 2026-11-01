@@ -7,6 +7,7 @@ L'application gère **un seul parking** : à l'entrée, un ticket est généré 
 
 ### Présentation
 * [Cahier des charges](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Cahier-des-charges)
+* [MVP](https://github.com/maxdrk/Gestion-de-parking-2026/tree/MVP)
 ### Analyse
 * [Diagramme Use Case et fiches](https://github.com/maxdrk/Gestion-de-parking-2026/wiki/Diagramme-Use-Case-et-fiches)
 ### Modélisation
