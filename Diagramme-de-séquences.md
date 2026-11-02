@@ -1,4 +1,4 @@
-![alt](url)# Diagrammes
+# Diagrammes
 
 ## Liam Bruyere
 
