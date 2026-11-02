@@ -13,5 +13,6 @@
 ## Gregory Kabasele (F-07 : Superviser le parking)
 
 
-<img width="1248" height="1174" alt="Diagramme de séquence - re-upload" src="https://github.com/user-attachments/assets/4e503f54-0a73-44b6-be85-dc7b0c591560" />
+
+<img width="1248" height="1173" alt="Diagramme de séquence" src="https://github.com/user-attachments/assets/1837b926-5ca3-443d-9480-a9491f88d581" />
 
