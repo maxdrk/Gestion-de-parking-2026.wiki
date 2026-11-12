@@ -124,8 +124,7 @@ def obtenir_ticket(connection, ticket_id)
 **Spécification**
 
 - **PRE :**
-  - `connection` est une connexion SQLite ouverte vers une base qui contient la table `tickets` (colonnes `id`, `heure_entree`, `heure_sortie`).
-  - `ticket_id` est un entier.
+  - une connexion SQLite est établie 
 - **POST :**
   - Si un ticket porte le numéro `ticket_id`, la méthode renvoie le tuple `(id, heure_entree, heure_sortie)` de ce ticket. `heure_sortie` vaut `None` si le ticket n'est pas encore sorti.
   - Sinon, elle renvoie `None`.
