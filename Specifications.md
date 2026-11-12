@@ -173,3 +173,195 @@ Les entrées sont les saisies au clavier, dans l'ordre.
 
 ---
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Vlad Volodichev
+
+### 1. `getTickets`
+
+**Description**
+
+Recherche un ticket dans la base de données à partir de son identifiant.
+Affiche la durée du stationnement et le montant à payer, puis demande
+une confirmation à l’utilisateur. Si l’utilisateur saisit « y »,
+le ticket est marqué comme payé dans la base de données.
+Aucun paiement réel n’est vérifié.
+
+Actuellement, la fonction calcule elle-même le prix : 30 minutes
+gratuites, puis 0,30 € par tranche de 15 minutes commencée,
+avec un maximum de 12 € pour tout le séjour.
+
+**Correction prévue**
+
+Le code doit être modifié pour remplacer ce calcul interne par
+un appel à `calc_amount(entree, sortie)`. Cette fonction appliquera
+les tarifs de jour et de nuit ainsi que le plafond de 12 €
+par période de 24 heures.
+
+`getTickets` conservera la recherche du ticket, l’affichage du montant,
+la demande de confirmation et la mise à jour du statut de paiement.
+
+La spécification ci-dessous décrit le fonctionnement actuel,
+avant cette correction.
+
+**Signature**
+
+```python
+def getTickets(connexion, id)
+```
+
+- `connexion` : la connexion à la base de données.
+- `id` : `int`, le numéro du ticket recherché.
+- Retour : `float | int | None`.
+  - Le montant calculé si l’utilisateur confirme en saisissant « y ».
+  - `None` si le ticket n’existe pas, s’il est encore ouvert
+    ou si l’utilisateur ne confirme pas.
+
+**Code :** lien vers la fonction `getTickets` à ajouter.
+
+**Tableau des valeurs d’entrée/sortie**
+
+Les heures indiquées appartiennent à la même journée.
+Chaque ligne représente un appel indépendant avec `id = 1`.
+
+| État du ticket avant l’appel | Saisie utilisateur | Retour | État après |
+| --- | --- | --- | --- |
+| Aucun ticket 1 | Non demandée | `None` | Base inchangée |
+| Entrée à 10:00, sortie absente, non payé | Non demandée | `None` | Base inchangée |
+| Entrée à 10:00, sortie à 10:30, non payé | `y` | `0.0` | Ticket marqué comme payé, modification enregistrée |
+| Entrée à 10:00, sortie à 10:31, non payé | `y` | `0.30` | Ticket marqué comme payé, modification enregistrée |
+| Entrée à 10:00, sortie à 10:45, non payé | `y` | `0.30` | Ticket marqué comme payé, modification enregistrée |
+| Entrée à 10:00, sortie à 10:46, non payé | `y` | `0.60` | Ticket marqué comme payé, modification enregistrée |
+| Entrée à 10:00, sortie à 12:00, non payé | `n` | `None` | Base inchangée |
+| Entrée à 07:00, sortie à 19:00, non payé | `y` | `12` | Ticket marqué comme payé, modification enregistrée |
+| Entrée à 10:00, sortie à 11:00, déjà payé | `y` | `0.60` | Le ticket reste payé ; la mise à jour est exécutée à nouveau |
+
+**Spécification PRE / POST**
+
+**PRE :**
+
+- Une connexion à la base de données SQLite est établie
+  et permet la lecture et la modification des données.
+- La table `tickets` existe avec les colonnes `id`,
+  `heure_entree`, `heure_sortie` et `paid_ticket`.
+- `id` est un entier et correspond au
+---
+
+### 2. `calc_amount`
+
+**Description**
+
+Calcule le montant du stationnement à partir des dates et heures
+d'entrée et de sortie.
+
+Les 30 premières minutes sont gratuites, une seule fois au début
+du séjour. Ensuite, le tarif de jour, entre 07h00 et 19h00,
+est de 0,30 € par tranche de 15 minutes commencée.
+Le tarif de nuit, entre 19h00 et 07h00, est forfaitaire : 3 €.
+
+Le montant est plafonné à 12 € par période de 24 heures,
+comptée à partir de l'heure d'entrée.
+
+**Signature**
+
+```python
+def calc_amount(entree, sortie)
+```
+
+- `entree` : `datetime`, la date et l'heure d'entrée.
+- `sortie` : `datetime`, la date et l'heure de sortie.
+- Retour : `float`, le montant du stationnement en euros.
+- Exceptions :
+  - `TypeError` si un argument n'est pas un objet `datetime` ;
+  - `ValueError` si une date possède un fuseau horaire effectif
+    ou si la sortie précède l'entrée.
+
+**Code :** [Lien vers la fonction calc_amount](URL_DU_CODE)
+
+**Tableau des valeurs d'entrée/sortie**
+
+Les dates du tableau représentent des objets `datetime`
+sans fuseau horaire.
+
+| `entree` | `sortie` | Retour attendu | Explication |
+| --- | --- | --- | --- |
+| 12/11/2026 10:00 | 12/11/2026 10:00 | `0.0` | Durée nulle |
+| 12/11/2026 10:00 | 12/11/2026 10:30 | `0.0` | 30 minutes gratuites |
+| 12/11/2026 10:00 | 12/11/2026 10:31 | `0.30` | Une tranche commencée |
+| 12/11/2026 10:00 | 12/11/2026 10:45 | `0.30` | Une tranche de 15 minutes |
+| 12/11/2026 10:00 | 12/11/2026 10:46 | `0.60` | Deux tranches commencées |
+| 12/11/2026 20:00 | 12/11/2026 20:30 | `0.0` | Gratuité applicable aussi la nuit |
+| 12/11/2026 20:00 | 12/11/2026 20:31 | `3.0` | Forfait de nuit |
+| 12/11/2026 18:00 | 12/11/2026 20:00 | `3.60` | 0,60 € de jour et 3 € de nuit |
+| 12/11/2026 07:00 | 13/11/2026 07:00 | `12.0` | Une période plafonnée |
+| 12/11/2026 07:00 | 14/11/2026 07:00 | `24.0` | Deux périodes plafonnées |
+
+**Cas d'erreur**
+
+| Arguments | Résultat attendu |
+| --- | --- |
+| `entree` est une chaîne au lieu d'un objet `datetime` | Exception `TypeError` |
+| `sortie` vaut `None` | Exception `TypeError` |
+| Une date a un `utcoffset()` différent de `None` | Exception `ValueError` |
+| Entrée le 12/11/2026 à 11:00, sortie le même jour à 10:00 | Exception `ValueError` |
+
+**Spécification PRE / POST**
+
+**PRE pour un calcul valide :**
+
+- `entree` et `sortie` sont des objets `datetime`.
+- Les deux dates sont locales, sans fuseau horaire :
+  leur méthode `utcoffset()` renvoie `None`.
+- `sortie` est supérieure ou égale à `entree`.
+- Les constantes tarifaires conservent les valeurs prévues :
+  30 minutes gratuites, 30 centimes par tranche de jour,
+  300 centimes par nuit et 1 200 centimes par période de 24 heures.
+
+**POST, en cas de terminaison normale :**
+
+- La fonction retourne un montant de type `float`, exprimé en euros.
+- Le montant est positif ou nul.
+- Pour une durée inférieure ou égale à 30 minutes,
+  le montant retourné vaut `0.0`.
+- Pour une durée supérieure à 30 minutes, seules les périodes
+  après les 30 premières minutes sont facturées.
+- Chaque tranche de jour commencée est facturée à 0,30 €.
+- Chaque nuit atteinte pendant la période facturable entraîne
+  un forfait de 3 €, avant application du plafond.
+- Le forfait n'est pas facturé une seconde fois pour la même nuit
+  lorsque celle-ci traverse une limite de période de 24 heures.
+- Chaque période de 24 heures, y compris la dernière période
+  incomplète, contribue au maximum pour 12 € au montant total.
+- Les objets `entree` et `sortie` ne sont pas modifiés.
+- La fonction ne lit ni ne modifie la base de données
+  et ne demande aucune saisie utilisateur.
+
+**En cas d'argument invalide :**
+
+- Un type incorrect provoque une `TypeError`.
+- Une date avec un fuseau horaire effectif provoque une `ValueError`.
+- Une sortie antérieure à l'entrée provoque une `ValueError`.
+- Dans ces cas, aucun montant n'est retourné.
+
+
+Utilisation de l’IA : J’ai utilisé ChatGPT pour m’aider à rédiger et à corriger les spécifications de mes fonctions, ainsi qu’à construire les tableaux d’entrée/sortie, à partir de mon code.
