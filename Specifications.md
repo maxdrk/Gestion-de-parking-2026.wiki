@@ -116,3 +116,4 @@ Les entrées sont les saisies au clavier, dans l'ordre.
   - Si une saisie n'est pas un entier, la méthode s'arrête en levant `ValueError`. Dans `src/main.py`, cette erreur est attrapée : le programme affiche « Erreur veuillez choisir une proposition valable » et se termine.
 
 ---
+
