@@ -1,3 +1,60 @@
+
+## Maxime Derick
+
+### creation_ticket()
+
+Méthode concernant la F-01 : Entrée du parking
+
+#### Signature de la méthode
+
+
+**def creation_ticket(connection):**
+
+
+- **Nom :** `creation_ticket`
+- **Paramètre :** `connection`
+- **Type du paramètre :** `sqlite3.Connection`
+- **Type de retour :** `int | None`
+- **Description :** Crée un nouveau ticket dans la base de données SQLite et retourne son identifiant unique si l'opération réussit. En cas d'erreur, retourne `None`.
+
+## code repository
+
+- **Repository :** [Lien vers le code](https://github.com/maxdrk/Gestion-de-parking-2026/blob/main/src/tickets/enter.py)
+- **Fichier :** `enter.py`
+- **Fonction :** `creation_ticket()`
+- **Emplacement :** Lignes 4 à 18.
+
+## Tableau des valeurs d'entrée / sortie
+
+| Type | Nom | Type de données | Description |
+|---|---|---|---|
+| Entrée | `connection` | `sqlite3.Connection` | Connexion active à la base de données SQLite. |
+| Sortie | `ticket_id` | `int` | Identifiant unique du ticket créé. |
+| Sortie | `None` | `NoneType` | Valeur retournée si une erreur SQLite survient. |
+
+## Spécification PRE / POST
+
+### PRE (Préconditions)
+
+- Une connexion valide à la base de données SQLite doit être fournie.
+- La base de données doit être accessible.
+- La table `tickets` doit exister.
+- La table `tickets` doit permettre l'insertion d'une ligne avec des valeurs par défaut (`DEFAULT VALUES`).
+
+### POST (Postconditions)
+
+**Si l'opération réussit :**
+- Un nouveau ticket est créé dans la table `tickets`.
+- La transaction est validée avec `commit()`.
+- L'identifiant unique du ticket est retourné sous forme d'entier.
+
+**Si une erreur SQLite survient :**
+- La transaction est annulée avec `rollback()`. (permettant de revenir à une instance dans la db où tout allait bien)
+- Un message d'erreur est affiché.
+- La fonction retourne `None`.
+
+---
+
 ## Liam Bruyere
 
 Mes trois méthodes concernent la fonctionnalité **F-02 : Sortie du parking**.
