@@ -365,3 +365,108 @@ sans fuseau horaire.
 
 
 Utilisation de l’IA : J’ai utilisé ChatGPT pour m’aider à rédiger et à corriger les spécifications de mes fonctions, ainsi qu’à construire les tableaux d’entrée/sortie, à partir de mon code.
+
+
+## Gregory Kabasele
+### FormatJson()
+
+Méthode concernant la F-07 : Superviser le parking
+
+#### Signature de la méthode
+
+`def FormatJson(connexion):`
+
+- Nom : `FormatJson`
+- Paramètre : `connexion`
+- Type du paramètre : `sqlite3.Connection`
+- Type de retour : `str`
+- Description : Lit tous les tickets de la table tickets et les retourne sous forme de texte JSON. Chaque ticket devient un objet avec les clés « référence », « arrivée », « sortie » et « payé ».
+
+#### Code repository
+
+- Repository : [Formjson.py](https://github.com/maxdrk/Gestion-de-parking-2026/blob/MVP/tickets/Formjson.py#L18-L23)
+- Fichier : `Formjson.py`
+- Fonction : `FormatJson()`
+- Emplacement : `Lignes 18 à 23.`
+
+#### Tableau des valeurs d'entrée / sortie
+
+|Type|Nom|Type de données|Description|
+|---|---|---|---|
+|Entrée|connexion|sqlite3.Connection|Connexion active à la base de données SQLite.|
+|Sortie|json|str|Liste JSON des tickets, mise en forme pour être lisible, accents conservés.|
+|Sortie|"[]"|str|Valeur retournée si la table tickets est vide.|
+
+#### Spécification PRE / POST
+
+##### PRE (Préconditions)
+
+- Une connexion ouverte à la base de données SQLite doit être fournie.
+- La table tickets doit exister avec les colonnes id, heure_entree, heure_sortie et paid_ticket (elle est créée au lancement du fichier Formjson.py si elle n'existe pas).
+
+##### POST (Postconditions)
+
+- La fonction retourne une chaîne JSON contenant une liste avec un objet par ticket de la table.
+- Chaque objet contient quatre clés : « référence » (id), « arrivée » (heure_entree), « sortie » (heure_sortie) et « payé » (paid_ticket).
+- Si le ticket n'a pas encore d'heure de sortie, la clé « sortie » vaut null.
+- Si le ticket n'a pas encore été payé, la clé « payé » vaut null ; elle vaut 1 une fois le paiement confirmé.
+- Les accents sont conservés et le JSON est mis en forme pour être lisible.
+- Si la table est vide, la fonction retourne "[]".
+- La base de données n'est pas modifiée.
+
+Remarque : si la connexion est fermée, une erreur est levée.
+
+### toPandas()
+
+Méthode concernant la F-07 : Superviser le parking
+
+#### Signature de la méthode
+
+`def toPandas(connexion):`
+
+- Nom : `toPandas`
+- Paramètre : `connexion`
+- Type du paramètre : `sqlite3.Connection`
+- Type de retour : `pandas.DataFrame`
+- Description : Récupère les tickets au format JSON grâce à FormatJson(), les convertit en tableau Pandas (DataFrame), affiche ce tableau dans la console et le retourne.
+
+#### Code repository
+
+- Repository : [Formjson.py](https://github.com/maxdrk/Gestion-de-parking-2026/blob/MVP/tickets/Formjson.py#L26-L30)
+- Fichier : `Formjson.py`
+- Fonction : `toPandas()`
+- Emplacement : `Lignes 26 à 30.`
+
+#### Tableau des valeurs d'entrée / sortie
+
+|Type|Nom|Type de données|Description|
+|---|---|---|---|
+|Entrée|connexion|sqlite3.Connection|Connexion active à la base de données SQLite.|
+|Sortie|dataframe|pandas.DataFrame|Tableau avec une ligne par ticket et les colonnes référence, arrivée, sortie, payé.|
+|Sortie|Tableau vide|pandas.DataFrame|Tableau vide si la table tickets est vide.|
+|Affichage|console|texte|Le tableau est affiché avec print().|
+
+#### Spécification PRE / POST
+
+##### PRE (Préconditions)
+
+- Une connexion ouverte à la base de données SQLite doit être fournie.
+- La table tickets doit exister avec les colonnes id, heure_entree, heure_sortie et paid_ticket (elle est créée au lancement du fichier Formjson.py si elle n'existe pas).
+- La bibliothèque pandas doit être installée et chargeable.
+
+##### POST (Postconditions)
+
+Si la table contient des tickets :
+
+- Le DataFrame contient une ligne par ticket et quatre colonnes : référence, arrivée, sortie et payé.
+- Un ticket sans heure de sortie a une case vide  dans la colonne sortie.
+- Un ticket non payé a une case vide dans la colonne payé ; un ticket payé a la valeur 1.0.
+- Le DataFrame est affiché dans la console puis retourné.
+
+Si la table est vide :
+
+- Un tableau vide est affiché puis retourné.
+
+Dans tous les cas, la base de données n'est pas modifiée.
+
+Utilisation de l'IA : Claude (Opus 5.5) a été utilisé pour m'aider à mettre en forme les spécifications et les tableaux d'entrée/sortie de ces deux méthodes.
