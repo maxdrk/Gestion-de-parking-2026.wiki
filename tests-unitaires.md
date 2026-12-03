@@ -113,5 +113,48 @@ def lireNumeroTicket(self ,saisie : str) -> int
 
 ## Maxime Derick
 
+#### `testVerifSqlConserveLesTickets`
+
+**Signature** : `def testVerifSqlConserveLesTickets(self):`
+
+
+
+| Entrée ou état initial | Action | Sortie attendue |
+| --- | --- | --- |
+| Table `tickets` vide après `setUp()` | Insérer un ticket, appeler `verifSql()`, puis exécuter `SELECT COUNT(*) FROM tickets` | `fetchone()` renvoie `(1,)`. |
+
+**PRE** : La table `tickets` est vide et la connexion de test est ouverte.
+
+**POST** : Après l’insertion et le nouvel appel à `verifSql()`, la table contient toujours une ligne. L’assertion contrôle le nombre de lignes.
+
+#### `testInsertionValeursParDefautEtCommit`
+
+**Signature** : `def testInsertionValeursParDefautEtCommit(self):`
+
+
+| Entrée ou état initial | Action | Sortie attendue |
+| --- | --- | --- |
+| Table `tickets` vide et aucune valeur fournie | Exécuter `INSERT INTO tickets DEFAULT VALUES`, puis lire le ticket par son identifiant depuis une deuxième connexion | La deuxième connexion trouve le ticket. |
+| Ligne lue depuis la deuxième connexion | Examiner `heure_entree`, `heure_sortie` et `paid_ticket` | L’heure d’entrée est renseignée, l’heure de sortie vaut `None` et le paiement vaut `0`. |
+
+**PRE** : La connexion de test est ouverte, la table est vide et le dossier courant est celui de la base temporaire.
+
+**POST** : Le ticket inséré est visible depuis une deuxième connexion, ce qui vérifie que l’insertion a été validée. Les trois valeurs par défaut correspondent aux assertions.
+
+#### `testModificationEtSuppression`
+
+**Signature** : `def testModificationEtSuppression(self):`
+
+
+| Entrée ou état initial | Action | Sortie attendue |
+| --- | --- | --- |
+| Ticket inséré par le test, identifié par `ticketId`, et valeur `True` | Modifier `paid_ticket` avec `UPDATE`, puis relire la valeur du paiement | `fetchone()` renvoie `(1,)`. |
+| Même identifiant `ticketId` | Supprimer le ticket avec `DELETE`, puis rechercher cet identifiant | `fetchone()` renvoie `None`. |
+
+**PRE** : La table `tickets` est vide et la connexion est ouverte. Le test insère le ticket et récupère son identifiant avant de le modifier.
+
+**POST** : La valeur lue après la modification vaut `1`. Après la suppression, la recherche ne trouve plus le ticket.
+
+
 
  ## Vladyslav Volodichev
