@@ -110,8 +110,8 @@ def lireNumeroTicket(self ,saisie : str) -> int
 ---
 ## Gregory Kabasele
 
----
+
 ## Maxime Derick
 
----
+
  ## Vladyslav Volodichev
