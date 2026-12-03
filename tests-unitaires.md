@@ -108,10 +108,10 @@ def lireNumeroTicket(self ,saisie : str) -> int
 | `"1.5"` | `ValueError` | exception : nombre décimal | `testDecimalRefuse` |
 
 ---
-Gregory Kabasele
+## Gregory Kabasele
 
 ---
-Maxime Derick
+## Maxime Derick
 
 ---
-Vladyslav Volodichev
+ ## Vladyslav Volodichev
