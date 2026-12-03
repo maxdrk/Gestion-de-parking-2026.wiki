@@ -110,6 +110,114 @@ def lireNumeroTicket(self ,saisie : str) -> int
 ---
 ## Gregory Kabasele
 
+### 1. `payer`
+
+**Signature :**
+
+```python
+def payer(self, ticketId=None):
+```
+
+`ticketId` est un `int` ou `None`. La méthode renvoie un `float` (montant payé en euros) ou `None`.
+
+**Tests :** [tests/test_paiement.py, classe `TestPayer` (9 tests)](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/tests/test_paiement.py)
+
+**Méthode testée :** [gui/ticket.py, lignes 112 à 143](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/gui/ticket.py#L112-L143)
+
+**Spécification :**
+
+- **PRE :** l'objet `Ticket` est créé (base ouverte, table `tickets` existante) ; `ticketId` est un entier ou `None`.
+- **POST :**
+  - si `ticketId` vaut `None`, le numéro est demandé à l'agent ; une saisie annulée renvoie `None` ;
+  - si le ticket est inexistant, encore ouvert ou déjà payé : un message est affiché, la méthode renvoie `None` et ne modifie rien ;
+  - sinon, le montant `calculerTarif(entree, sortie)` est affiché :
+    - si l'agent confirme, `paid_ticket` passe à 1 et le montant est renvoyé ;
+    - s'il refuse, la méthode renvoie `None` et ne modifie rien.
+
+**Tableau des valeurs** (entrée fixée au 02/12/2026 à 08:00) :
+
+| Ticket                                 | Confirmation | Sortie attendue | Base après | Type de cas                       | Test                             |
+| -------------------------------------- | ------------ | --------------- | ---------- | --------------------------------- | -------------------------------- |
+| saisie annulée (`None`)                | -            | `None`          | inchangée  | cas particulier : annulation      | `testSaisieAnnulee`              |
+| n° saisi dans la fenêtre, sortie 10:00 | Oui          | 1,80 €          | payé       | cas général : numéro demandé      | `testNumeroSaisiDansLaFenetre`   |
+| n° 99 (inexistant)                     | -            | `None`          | inchangée  | erreur : ticket inexistant        | `testTicketInexistant`           |
+| sortie : en cours                      | -            | `None`          | inchangée  | erreur : véhicule non sorti       | `testTicketToujoursOuvert`       |
+| sortie 10:00, déjà payé                | -            | `None`          | inchangée  | erreur : double paiement          | `testTicketDejaPaye`             |
+| sortie 10:00 (2 h)                     | Oui          | 1,80 €          | payé       | cas général                       | `testPaiementConfirmeDeuxHeures` |
+| sortie 10:00 (2 h)                     | Non          | `None`          | inchangée  | cas particulier : paiement refusé | `testPaiementAnnule`             |
+| sortie 08:30 (30 min)                  | Oui          | 0,00 €          | payé       | limite : dernière minute gratuite | `test30MinutesGratuit`           |
+| sortie 03/12 08:00 (24 h)              | Oui          | 12,00 €         | payé       | limite : plafond                  | `testPlafondAtteint`             |
+
+### 2. `obtenirDonneesRecu`
+
+**Signature :**
+
+```python
+def obtenirDonneesRecu(self, ticketId):
+```
+
+`ticketId` est un `int`. La méthode renvoie un `dict` (données du reçu) ou `None`.
+
+**Tests :** [tests/test_paiement.py, classe `TestObtenirDonneesRecu` (8 tests)](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/tests/test_paiement.py)
+
+**Méthode testée :** [gui/ticket.py, lignes 80 à 98](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/gui/ticket.py#L80-L98)
+
+**Spécification :**
+
+- **PRE :** l'objet `Ticket` est créé ; la table `tickets` contient `plaque`, `heure_entree`, `heure_sortie` et `paid_ticket` (heures au format `AAAA-MM-JJ HH:MM:SS`) ; `ticketId` est un entier.
+- **POST :**
+  - si le ticket existe, est sorti et est payé, renvoie `{plaque, ticket_id, entree, sortie, total}`, avec `entree` et `sortie` en `datetime` et `total = calculerTarif(entree, sortie)` ;
+  - sinon, renvoie `None`.
+
+  Ne modifie rien.
+
+**Tableau des valeurs** (entrée fixée au 02/12/2026 à 08:00, plaque `1-ABC-123`) :
+
+| Ticket | Sortie attendue | Type de cas | Test |
+| --- | --- | --- | --- |
+| n° 99 (inexistant) | `None` | erreur : ticket inexistant | `testTicketInexistant` |
+| sortie : en cours | `None` | erreur : véhicule non sorti | `testTicketToujoursOuvert` |
+| sortie 10:00, non payé | `None` | erreur : pas encore payé | `testTicketSortiNonPaye` |
+| sortie 10:00, payé | `{plaque: "1-ABC-123", entree: 02/12 08:00, sortie: 02/12 10:00, total: 1,80 €}` | cas général | `testTicketPayeDeuxHeures` |
+| sortie 10:00, payé, sans plaque | `plaque: None` | cas particulier : plaque absente | `testPlaqueAbsente` |
+| sortie 08:30, payé | `total: 0,00 €` | limite : dernière minute gratuite | `test30MinutesGratuit` |
+| sortie 03/12 08:00, payé | `total: 12,00 €` | limite : plafond | `testPlafondAtteint` |
+| sortie 10:00, non payé | `paid_ticket` reste à 0 | vérification : aucune modification | `testNeModifiePasLaBase` |
+
+
+### 3. `verifCapacity`
+
+**Signature :**
+
+```python
+def verifCapacity(self):
+```
+
+Aucun paramètre (la capacité est donnée à la création de `Parking`, 220 par défaut). La méthode renvoie un `int` (places restantes), ou `False` en cas d'erreur.
+
+**Tests :** [tests/test_paiement.py, classe `TestVerifCapacity` (6 tests)](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/tests/test_paiement.py)
+
+**Méthode testée :** [classe/parking.py, lignes 8 à 14](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/classe/parking.py#L8-L14)
+
+**Spécification :**
+
+- **PRE :** l'objet `Parking` est créé avec une capacité entière ≥ 0 ; la base `tickets.db` est accessible.
+- **POST :**
+  - renvoie `capacité − nombre de tickets dont heure_sortie est NULL` (la valeur peut être négative) ;
+  - en cas d'erreur SQL, renvoie `False`.
+
+  Ne modifie rien.
+
+**Tableau des valeurs :**
+
+| Capacité | Tickets en base | Sortie attendue | Type de cas | Test |
+| --- | --- | --- | --- | --- |
+| 220 | aucun | 220 | cas général : parking vide | `testParkingVide` |
+| 220 | 3 en cours, 2 sortis | 217 | cas général : seuls les présents comptent | `testSeulsLesVehiculesPresentsComptent` |
+| 220 | 220 en cours | 0 | limite : parking complet | `testParkingComplet` |
+| 220 | 221 en cours | −1 | cas particulier : surcapacité | `testSurcapaciteNegatif` |
+| 5 | 3 en cours | 2 | cas particulier : capacité personnalisée | `testCapacitePersonnalisee` |
+| 220 | table supprimée | `False` | erreur : base inaccessible | `testErreurBaseRenvoieFalse` |
 
 ## Maxime Derick
 
