@@ -267,37 +267,54 @@ Aucun paramètre (la capacité est donnée à la création de `Parking`, 220 par
 
 ## Vladyslav Volodichev — Gestion des tickets
 
-La classe `TestGestionTicket` regroupe six tests dans `tests/test_gestion_ticket.py`. Elle couvre trois méthodes de `Ticket`, définies dans `gui/ticket.py`. Chaque test utilise une base SQLite temporaire et simule les boîtes de dialogue utilisées par le scénario.
+La classe `TestGestionTicket` contient six tests pour trois méthodes de la classe `Ticket`. Chaque test utilise une base SQLite créée dans un répertoire temporaire. Les boîtes de dialogue sont simulées, et les tests de sortie utilisent une date et une heure fixes.
+
+- [Méthodes testées — `gui/ticket.py`](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/gui/ticket.py)
+- [Classe `TestGestionTicket` — `tests/test_gestion_ticket.py`](https://github.com/maxdrk/Gestion-de-parking-2026/blob/dev/tests/test_gestion_ticket.py)
 
 ### 1. `enter`
 
-Appel testé `ticket.enter(plaque)`. La méthode enregistre l’entrée du véhicule avec une plaque normalisée et renvoie l’identifiant du ticket créé.
+**Appel testé** — `ticket.enter(plaque)`
 
-| État initial | Plaque saisie | Résultat attendu | Test |
-| --- | --- | --- | --- |
-| Aucun ticket | `"1 abc 123"` | Un identifiant est renvoyé. Le ticket correspondant contient la plaque `1-ABC-123`. | `testEnterCreeUnTicketAvecPlaqueNormalisee` |
-| Un ticket existe avec la plaque `1-ABC-123` | `"2 def 456"` | La base contient les deux tickets. Le premier conserve son identifiant et sa plaque. Le second a un identifiant distinct et la plaque `2-DEF-456`. | `testEnterConserveLeTicketExistant` |
+**Spécification**
+
+À partir d’une plaque valide, `enter` crée un ticket avec la plaque normalisée et renvoie l’identifiant du ticket créé. Les tickets déjà enregistrés conservent leurs identifiants et leurs plaques.
+
+| État initial | Plaque saisie | Résultat attendu | Type de cas | Test |
+| --- | --- | --- | --- | --- |
+| La table `tickets` est vide | `"1 abc 123"` | Un identifiant est renvoyé. Le ticket correspondant contient la plaque `1-ABC-123`. | Création avec normalisation | `testEnterCreeUnTicketAvecPlaqueNormalisee` |
+| Un ticket existe avec la plaque `1-ABC-123` | `"2 def 456"` | La table contient les deux tickets. Le premier conserve son identifiant et sa plaque. Le second a un identifiant distinct et la plaque `2-DEF-456`. | Ajout avec un ticket existant | `testEnterConserveLeTicketExistant` |
 
 ### 2. `sortie`
 
-Appel testé `ticket.sortie(ticket_id)`. La méthode enregistre l’heure de sortie du ticket désigné. Les deux tests fixent l’horloge au `2026-12-04 10:00:00`.
+**Appel testé** — `ticket.sortie(ticket_id)`
 
-| État initial | Action | Résultat attendu | Test |
-| --- | --- | --- | --- |
-| Un ticket est ouvert et son heure de sortie vaut `None` | Enregistrer sa sortie | Le ticket contient l’heure de sortie `2026-12-04 10:00:00`. | `testSortieEnregistreHeureDeSortie` |
-| Deux tickets sont ouverts | Enregistrer la sortie du premier | Le premier ticket reçoit l’heure de sortie `2026-12-04 10:00:00`. L’heure de sortie du second reste à `None`. | `testSortieModifieUniquementLeTicketConcerne` |
+**Spécification**
+
+Pour un ticket ouvert, `sortie` enregistre l’heure courante dans son champ `heure_sortie`. Les autres tickets conservent leur heure de sortie. Dans les deux tests, l’horloge est fixée au 4 décembre 2026 à 10 h 00.
+
+| État initial | Action | Résultat attendu | Type de cas | Test |
+| --- | --- | --- | --- | --- |
+| Un ticket est ouvert et son champ `heure_sortie` vaut `None` | Enregistrer sa sortie | Le champ `heure_sortie` vaut `2026-12-04 10:00:00`. | Sortie d’un véhicule | `testSortieEnregistreHeureDeSortie` |
+| Deux tickets sont ouverts | Enregistrer la sortie du premier | Le premier reçoit l’heure `2026-12-04 10:00:00`. Le champ `heure_sortie` du second reste à `None`. | Mise à jour du seul ticket sélectionné | `testSortieModifieUniquementLeTicketConcerne` |
 
 ### 3. `supprimer`
 
-Appel testé `ticket.supprimer(ticket_id)`. Les deux tests vérifient que la boîte de confirmation est appelée une fois et contrôlent ensuite l’état du ticket en base.
+**Appel testé** — `ticket.supprimer(ticket_id)`
 
-| État initial | Réponse à la confirmation | Résultat attendu | Test |
-| --- | --- | --- | --- |
-| Le ticket existe | Oui (`True`) | Le ticket est supprimé. `getId(ticket_id)` renvoie `None`. | `testSupprimerEffaceLeTicketApresConfirmation` |
-| Le ticket existe | Non (`False`) | Le ticket reste en base avec les mêmes données qu’avant l’appel. | `testSupprimerConserveLeTicketSiAnnule` |
+**Spécification**
+
+Pour un ticket existant, `supprimer` demande une confirmation. Si l’utilisateur confirme, le ticket est supprimé de la base. Si l’utilisateur annule, le ticket reste en base avec les mêmes données. Les deux tests vérifient que la boîte de confirmation est appelée une seule fois.
+
+| État initial | Réponse simulée | Résultat attendu | Type de cas | Test |
+| --- | --- | --- | --- | --- |
+| Le ticket existe en base | Confirmation (`True`) | Le ticket est supprimé. `getId(ticket_id)` renvoie `None`. | Suppression confirmée | `testSupprimerEffaceLeTicketApresConfirmation` |
+| Le ticket existe et ses données sont lues avant l’appel | Annulation (`False`) | `getId(ticket_id)` renvoie les mêmes données qu’avant l’appel. | Suppression annulée | `testSupprimerConserveLeTicketSiAnnule` |
 
 ### Exécution des tests
 
 Depuis la racine du projet, exécuter la commande suivante.
 
-    python3 -m unittest -v tests.test_gestion_ticket
+```bash
+python3 -m unittest -v tests.test_gestion_ticket
+```
