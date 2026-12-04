@@ -265,4 +265,39 @@ Aucun paramètre (la capacité est donnée à la création de `Parking`, 220 par
 
 
 
- ## Vladyslav Volodichev
+## Vladyslav Volodichev — Gestion des tickets
+
+La classe `TestGestionTicket` regroupe six tests dans `tests/test_gestion_ticket.py`. Elle couvre trois méthodes de `Ticket`, définies dans `gui/ticket.py`. Chaque test utilise une base SQLite temporaire et simule les boîtes de dialogue utilisées par le scénario.
+
+### 1. `enter`
+
+Appel testé `ticket.enter(plaque)`. La méthode enregistre l’entrée du véhicule avec une plaque normalisée et renvoie l’identifiant du ticket créé.
+
+| État initial | Plaque saisie | Résultat attendu | Test |
+| --- | --- | --- | --- |
+| Aucun ticket | `"1 abc 123"` | Un identifiant est renvoyé. Le ticket correspondant contient la plaque `1-ABC-123`. | `testEnterCreeUnTicketAvecPlaqueNormalisee` |
+| Un ticket existe avec la plaque `1-ABC-123` | `"2 def 456"` | La base contient les deux tickets. Le premier conserve son identifiant et sa plaque. Le second a un identifiant distinct et la plaque `2-DEF-456`. | `testEnterConserveLeTicketExistant` |
+
+### 2. `sortie`
+
+Appel testé `ticket.sortie(ticket_id)`. La méthode enregistre l’heure de sortie du ticket désigné. Les deux tests fixent l’horloge au `2026-12-04 10:00:00`.
+
+| État initial | Action | Résultat attendu | Test |
+| --- | --- | --- | --- |
+| Un ticket est ouvert et son heure de sortie vaut `None` | Enregistrer sa sortie | Le ticket contient l’heure de sortie `2026-12-04 10:00:00`. | `testSortieEnregistreHeureDeSortie` |
+| Deux tickets sont ouverts | Enregistrer la sortie du premier | Le premier ticket reçoit l’heure de sortie `2026-12-04 10:00:00`. L’heure de sortie du second reste à `None`. | `testSortieModifieUniquementLeTicketConcerne` |
+
+### 3. `supprimer`
+
+Appel testé `ticket.supprimer(ticket_id)`. Les deux tests vérifient que la boîte de confirmation est appelée une fois et contrôlent ensuite l’état du ticket en base.
+
+| État initial | Réponse à la confirmation | Résultat attendu | Test |
+| --- | --- | --- | --- |
+| Le ticket existe | Oui (`True`) | Le ticket est supprimé. `getId(ticket_id)` renvoie `None`. | `testSupprimerEffaceLeTicketApresConfirmation` |
+| Le ticket existe | Non (`False`) | Le ticket reste en base avec les mêmes données qu’avant l’appel. | `testSupprimerConserveLeTicketSiAnnule` |
+
+### Exécution des tests
+
+Depuis la racine du projet, exécuter la commande suivante.
+
+    python3 -m unittest -v tests.test_gestion_ticket
