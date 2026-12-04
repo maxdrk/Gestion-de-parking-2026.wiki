@@ -107,6 +107,14 @@ def lireNumeroTicket(self ,saisie : str) -> int
 | `"-3"` | `ValueError` | exception : nombre négatif | `testNegatifRefuse` |
 | `"1.5"` | `ValueError` | exception : nombre décimal | `testDecimalRefuse` |
 
+### Exécution des tests
+
+Depuis la racine du projet, exécuter la commande suivante.
+
+```bash
+python3 -m unittest -v tests.test_ticket  
+```
+
 ---
 ## Gregory Kabasele
 
@@ -219,6 +227,14 @@ Aucun paramètre (la capacité est donnée à la création de `Parking`, 220 par
 | 5 | 3 en cours | 2 | cas particulier : capacité personnalisée | `testCapacitePersonnalisee` |
 | 220 | table supprimée | `False` | erreur : base inaccessible | `testErreurBaseRenvoieFalse` |
 
+### Exécution des tests
+
+Depuis la racine du projet, exécuter la commande suivante.
+
+```bash
+python3 -m unittest -v tests.test_paiement  
+```
+
 ## Maxime Derick
 
 #### `testVerifSqlConserveLesTickets`
@@ -263,7 +279,13 @@ Aucun paramètre (la capacité est donnée à la création de `Parking`, 220 par
 
 **POST** : La valeur lue après la modification vaut `1`. Après la suppression, la recherche ne trouve plus le ticket.
 
+### Exécution des tests
 
+Depuis la racine du projet, exécuter la commande suivante.
+
+```bash
+python3 -m unittest -v tests.testUnits 
+```
 
 ## Vladyslav Volodichev — Gestion des tickets
 
